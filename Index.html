@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emergency Medical ID – Ahmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F9; --card:#FFFFFF; --ink:#14213D; --muted:#5B6A82; --line:#DCE3EC;
+  --alert:#C8102E; --alert-ink:#FFFFFF; --calm:#0E7C86; --calm-bg:#E3F3F4;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1524; --card:#16213A; --ink:#EEF2F8; --muted:#9BA9C0; --line:#27355A;
+    --alert:#E5384F; --calm:#58C4CD; --calm-bg:#12303A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1524; --card:#16213A; --ink:#EEF2F8; --muted:#9BA9C0; --line:#27355A;
+  --alert:#E5384F; --calm:#58C4CD; --calm-bg:#12303A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:30rem;margin:0 auto;padding:0 1rem 2rem}
+header{background:var(--alert);color:var(--alert-ink);margin:0 -1rem;padding:1rem 1.25rem 1.5rem;border-radius:0 0 1.5rem 1.5rem}
+header p{margin:0;font-weight:600;font-size:.95rem;opacity:.95}
+header h1{margin:.15rem 0 0;font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+.who{margin:1.25rem 0 .75rem}
+.who h2{margin:0;font-size:2.6rem;font-weight:800;line-height:1}
+.who span{color:var(--muted);font-size:1.1rem}
+.blood{display:flex;align-items:center;gap:1rem;background:var(--card);border:2px solid var(--alert);border-radius:1rem;padding:.9rem 1.1rem}
+.blood b{font-size:3.4rem;font-weight:800;color:var(--alert);line-height:1;min-width:5.2rem}
+.blood small{color:var(--muted);font-size:1rem}
+.row{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:.85rem 1rem;margin-top:.75rem}
+.row dt{color:var(--muted);font-size:.9rem}
+.row dd{margin:.1rem 0 0;font-size:1.3rem;font-weight:600}
+dl{margin:0}
+.call{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:1.25rem;padding:1.05rem;background:var(--calm);color:#fff;border-radius:.9rem;font-size:1.3rem;font-weight:800;text-decoration:none}
+:root[data-theme="dark"] .call,:root:not([data-theme="light"]) .call{color:#06222A}
+@media (prefers-color-scheme:light){.call{color:#fff}}
+.sub{display:flex;gap:.6rem;margin-top:.6rem}
+.sub button,.sub a{flex:1;font:inherit;font-weight:600;padding:.8rem;border-radius:.75rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center;text-decoration:none;cursor:pointer}
+details{background:var(--calm-bg);border-radius:.75rem;margin-top:1rem;padding:.85rem 1rem}
+summary{font-weight:800;font-size:1.1rem;cursor:pointer}
+details ul{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details li{margin:.35rem 0}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,2rem);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:2rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>CO-SAFE COLLAR</p>
+    <h1>Emergency Medical ID</h1>
+  </header>
+
+  <section class="who" aria-label="Person">
+    <h2>Ahmed</h2>
+    <span>Age 20</span>
+  </section>
+
+  <section class="blood" aria-label="Blood type">
+    <b>B+</b>
+    <small>Blood type</small>
+  </section>
+
+  <dl>
+    <div class="row"><dt>Medical condition</dt><dd>Asthma</dd></div>
+    <div class="row"><dt>Current medication</dt><dd>Inhaler</dd></div>
+    <div class="row"><dt>Emergency contact</dt><dd dir="ltr">+20 100 000 0000</dd></div>
+  </dl>
+
+  <a class="call" href="tel:+201000000000">Call emergency contact</a>
+  <div class="sub">
+    <button type="button" id="copy">Copy number</button>
+    <a href="tel:123">Ambulance 123</a>
+  </div>
+
+  <details>
+    <summary>If Ahmed has trouble breathing</summary>
+    <ul>
+      <li>Help him sit upright and stay calm.</li>
+      <li>Help him use his inhaler.</li>
+      <li>Call an ambulance if he does not improve quickly.</li>
+    </ul>
+    <p>General guidance only. Follow instructions from emergency services.</p>
+  </details>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var t=document.getElementById('toast'),timer;
+  function show(m){t.textContent=m;t.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){t.classList.remove('on')},1800)}
+  document.getElementById('copy').addEventListener('click',function(){
+    var n='+20 100 000 0000';
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(n).then(function(){show('Number copied')},function(){show('Could not copy')});
+      }else{show('Could not copy')}
+    }catch(e){show('Could not copy')}
+  });
+})();
+</script>
+</body>
+</html>
